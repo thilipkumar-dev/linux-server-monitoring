@@ -26,6 +26,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Check Project Structure
+        run: |
+          python -c "import monitoring; import database; print('Project packages imported successfully')"
+
       - name: Run Python Tests
         run: |
-          pytest tests/ -v
+          python -m pytest tests/ -v
