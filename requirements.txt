@@ -1,0 +1,6 @@
+flask
+psutil
+mysql-connector-python
+pytest
+boto3
+python-dotenv

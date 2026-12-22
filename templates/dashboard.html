@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Linux Server Monitoring Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f7;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #1f2937;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2563eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9fafb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Linux Server Monitoring Dashboard</h1>
+
+    <h2>Server Metrics</h2>
+
+    <table>
+        <tr>
+            <th>Hostname</th>
+            <th>Operating System</th>
+            <th>CPU Usage</th>
+            <th>RAM Usage</th>
+            <th>Disk Usage</th>
+            <th>Uptime</th>
+            <th>Recorded At</th>
+        </tr>
+
+        {% for metric in metrics %}
+        <tr>
+            <td>{{ metric.hostname }}</td>
+            <td>{{ metric.operating_system }}</td>
+            <td>{{ metric.cpu_usage }}%</td>
+            <td>{{ metric.ram_usage }}%</td>
+            <td>{{ metric.disk_usage }}%</td>
+            <td>{{ metric.uptime }}</td>
+            <td>{{ metric.recorded_at }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7">No server metrics available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+
+    <h2>Recent Incidents</h2>
+
+    <table>
+        <tr>
+            <th>Hostname</th>
+            <th>Resource</th>
+            <th>Severity</th>
+            <th>Message</th>
+            <th>Created At</th>
+        </tr>
+
+        {% for incident in incidents %}
+        <tr>
+            <td>{{ incident.hostname }}</td>
+            <td>{{ incident.resource }}</td>
+            <td>{{ incident.severity }}</td>
+            <td>{{ incident.message }}</td>
+            <td>{{ incident.created_at }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No incidents recorded.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
