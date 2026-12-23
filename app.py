@@ -3,10 +3,8 @@ from database.db_connection import get_db_connection
 
 app = Flask(__name__)
 
-
 @app.route("/")
 def dashboard():
-
     connection = get_db_connection()
     cursor = connection.cursor(dictionary=True)
 
@@ -15,7 +13,6 @@ def dashboard():
         ORDER BY recorded_at DESC
         LIMIT 10
     """)
-
     metrics = cursor.fetchall()
 
     cursor.execute("""
@@ -23,7 +20,6 @@ def dashboard():
         ORDER BY created_at DESC
         LIMIT 10
     """)
-
     incidents = cursor.fetchall()
 
     cursor.close()
@@ -35,6 +31,5 @@ def dashboard():
         incidents=incidents
     )
 
-
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000)
